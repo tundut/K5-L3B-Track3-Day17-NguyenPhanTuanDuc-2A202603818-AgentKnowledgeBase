@@ -33,7 +33,8 @@ def _load_dotenv() -> None:
             value = ""                                         # "KEY= # comment" means empty; "KEY=#x" is "#x"
         else:
             value = re.split(r"\s#", value, maxsplit=1)[0].strip()   # unquoted: drop " # comment", keep x#y
-        os.environ.setdefault(key.strip(), value)
+        if value:
+            os.environ.setdefault(key.strip(), value)
 
 
 _load_dotenv()
